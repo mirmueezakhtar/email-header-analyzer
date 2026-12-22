@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:">
+<title>Email Header Analyzer</title>
+<meta name="description" content="Paste email headers and see where a message really came from.">
+<link rel="icon" href="icon.svg">
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Email Header Analyzer</h1>
+  <p>Paste the headers of a suspicious email and see who really sent it. Nothing leaves this page.</p>
+</header>
+<main>
+  <section id="entry">
+    <label for="raw"><strong>Email headers</strong></label>
+    <textarea id="raw" rows="9" spellcheck="false" placeholder="Received: from ...&#10;From: ..."></textarea>
+    <div class="row buttons">
+      <button id="go" class="primary">Analyze</button>
+      <button id="open">Open .eml file</button><input id="file" type="file" accept=".eml,.txt,message/rfc822" hidden>
+      <span class="muted">Examples:</span><button class="link" id="fake">fake bank</button><button class="link" id="real">real newsletter</button>
+    </div>
+    <p id="error" class="bad" role="alert"></p>
+    <details>
+      <summary>Where do I find the headers?</summary>
+      <ul>
+        <li><b>Gmail</b> (computer): open the message, three dots, Show original, Copy to clipboard</li>
+        <li><b>Outlook</b> on the web: three dots, View, View message source</li>
+        <li><b>Outlook</b> program: open the message, File, Properties, Internet headers</li>
+        <li><b>Yahoo</b>: three dots, View raw message</li>
+        <li><b>Apple Mail</b>: View, Message, All Headers</li>
+        <li><b>Thunderbird</b>: Ctrl+U</li>
+      </ul>
+    </details>
+  </section>
+
+  <div id="report" hidden>
+    <section id="verdict" tabindex="-1"><h2></h2><p></p></section>
+    <section><h2>Message</h2><dl id="summary"></dl></section>
+    <section><h2>What was found</h2><ul id="findings"></ul></section>
+    <section><h2>Checks by your mail provider</h2><div id="auth" class="row"></div><p id="authSource" class="muted"></p></section>
+    <section><h2>Route</h2><ol id="hops"></ol><p id="route" class="muted"></p></section>
+    <details><summary>All headers</summary><div class="scroll"><table id="all"></table></div></details>
+  </div>
+</main>
+<footer>Runs in your browser and works offline. <a href="https://github.com/mirmueezakhtar/email-header-analyzer">Source code</a></footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>
